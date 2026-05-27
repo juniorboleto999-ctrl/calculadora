@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Simulador Profesional de Integrales
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="icon"
+href="https://cdn-icons-png.flaticon.com/512/2103/2103633.png">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+📘 Simulador Interactivo de Integrales
+</h1>
+
+<p>
+Temas Selectos de Matemáticas II
+</p>
+
+</header>
+
+<div class="contadorOnline">
+
+<h2>
+🌎 Visitas Online
+</h2>
+
+<h1 id="contadorOnline">
+0
+</h1>
+
+<p>
+Personas que visitaron esta página
+</p>
+
+</div>
+
+<section class="banner">
+
+<img
+src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1400"
+alt="Matemáticas">
+
+<div class="textoBanner">
+
+<h2>
+Explora el cálculo integral
+</h2>
+
+<p>
+Aprende con gráficas,
+derivadas y rectángulos de Riemann
+</p>
+
+</div>
+
+</section>
+
+<section class="datosProyecto">
+
+<h2>
+👨‍🏫 Integrantes
+</h2>
+
+<ul>
+
+<li>
+Erick Emmanuel Moreno Grajales
+</li>
+
+<li>
+Saul Santana Ramos
+</li>
+
+<li>
+Samuel Hernández Miranda
+</li>
+
+<li>
+Ricardo Tecpanecatl Miguela
+</li>
+
+</ul>
+
+</section>
+
+<nav>
+
+<a href="#intro">
+Introducción
+</a>
+
+<a href="#definiciones">
+Definiciones
+</a>
+
+<a href="#integralLog">
+Integral Logarítmica
+</a>
+
+<a href="#simulador">
+Simulador
+</a>
+
+<a href="#derivadas">
+Derivadas
+</a>
+
+<a href="#asistente">
+IA
+</a>
+
+<a href="#quiz">
+Quiz
+</a>
+
+<a href="#comentarios">
+Comentarios
+</a>
+
+<a href="#referencias">
+Referencias
+</a>
+
+</nav>
+
+<section id="intro">
+
+<h2 class="tituloSeccion">
+¿Qué es el cálculo integral?
+</h2>
+
+<div class="card">
+
+<p>
+
+El cálculo integral estudia áreas,
+acumulaciones y aproximaciones matemáticas.
+
+</p>
+
+<br>
+
+<p>
+
+Las integrales se utilizan en:
+ingeniería, física, economía,
+videojuegos y arquitectura.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="definiciones">
+
+<h2 class="tituloSeccion">
+📚 Definiciones
+</h2>
+
+<div class="contenedorCards">
+
+<div class="card">
+
+<h3>
+Integral
+</h3>
+
+<p>
+Calcula áreas y acumulaciones.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Integral Definida
+</h3>
+
+<p>
+Área bajo la curva.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Integral Indefinida
+</h3>
+
+<p>
+Representa primitivas.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Riemann
+</h3>
+
+<p>
+Aproxima áreas usando rectángulos.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="integralLog">
+
+<h2 class="tituloSeccion">
+📘 Integral Logarítmica
+</h2>
+
+<div class="card">
+
+<h2>
+∫ ln(x) dx
+</h2>
+
+<br>
+
+<p>
+
+La integral logarítmica utiliza
+logaritmos naturales.
+
+</p>
+
+<br>
+
+<p>
+
+Aplicaciones:
+economía, física e ingeniería.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="simulador">
+
+<h2 class="tituloSeccion">
+📈 Simulador de Integrales
+</h2>
+
+<div class="controls">
+
+<div>
+
+<label>
+Función
+</label>
+
+<select id="funcion">
+
+<option value="x2">
+x²
+</option>
+
+<option value="x3">
+x³
+</option>
+
+<option value="sen">
+sen(x)
+</option>
+
+<option value="log">
+ln(x)
+</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+Función personalizada
+</label>
+
+<input
+type="text"
+id="funcionPersonalizada"
+placeholder="Ejemplo: x*x+2">
+
+</div>
+
+<div>
+
+<label>
+Límite inferior
+</label>
+
+<input
+type="number"
+id="a"
+value="1">
+
+</div>
+
+<div>
+
+<label>
+Límite superior
+</label>
+
+<input
+type="number"
+id="b"
+value="5">
+
+</div>
+
+<div>
+
+<label>
+Rectángulos
+</label>
+
+<input
+type="range"
+id="n"
+min="2"
+max="100"
+value="10">
+
+<p id="valorN">
+10
+</p>
+
+</div>
+
+<div>
+
+<label>
+Método
+</label>
+
+<select id="tipoRiemann">
+
+<option value="izquierda">
+Izquierda
+</option>
+
+<option value="derecha">
+Derecha
+</option>
+
+</select>
+
+</div>
+
+<div>
+
+<button onclick="calcularIntegral()">
+
+Calcular Integral
+
+</button>
+
+</div>
+
+</div>
+
+<canvas id="grafica"></canvas>
+
+<div class="resultados">
+
+<h3>
+Resultado
+</h3>
+
+<p id="resultado"></p>
+
+</div>
+
+</section>
+
+<section id="derivadas">
+
+<h2 class="tituloSeccion">
+📗 Derivadas
+</h2>
+
+<div class="card">
+
+<select id="funcionDerivada">
+
+<option value="x2">x²</option>
+<option value="x3">x³</option>
+<option value="sen">sen(x)</option>
+<option value="log">ln(x)</option>
+
+</select>
+
+<button onclick="calcularDerivada()">
+
+Calcular Derivada
+
+</button>
+
+<h3 id="resultadoDerivada"></h3>
+
+</div>
+
+</section>
+
+<section id="asistente">
+
+<h2 class="tituloSeccion">
+🤖 Asistente IA
+</h2>
+
+<div class="card">
+
+<input
+type="text"
+id="pregunta"
+placeholder="Pregunta algo">
+
+<button onclick="asistente()">
+
+Preguntar
+
+</button>
+
+<div id="respuestaAsistente"></div>
+
+</div>
+
+</section>
+
+<section id="quiz">
+
+<h2 class="tituloSeccion">
+🧠 Quiz
+</h2>
+
+<div class="card">
+
+<p>
+¿Qué calcula una integral definida?
+</p>
+
+<button onclick="quiz('correcta')">
+Área bajo la curva
+</button>
+
+<button onclick="quiz('incorrecta')">
+Matrices
+</button>
+
+<button onclick="quiz('incorrecta')">
+Vectores
+</button>
+
+<h3 id="mensajeQuiz"></h3>
+
+</div>
+
+</section>
+
+<section class="likes">
+
+<h2>
+❤️ Likes
+</h2>
+
+<h1 id="contadorLikes">
+0
+</h1>
+
+<button onclick="darLike()">
+Dar Like
+</button>
+
+</section>
+
+<section id="comentarios">
+
+<h2 class="tituloSeccion">
+💬 Comentarios
+</h2>
+
+<div class="card">
+
+<input
+type="text"
+id="comentarioInput"
+placeholder="Escribe un comentario">
+
+<button onclick="agregarComentario()">
+
+Publicar
+
+</button>
+
+<div id="listaComentarios"></div>
+
+</div>
+
+</section>
+
+<section id="referencias">
+
+<h2 class="tituloSeccion">
+📚 Referencias APA 7
+</h2>
+
+<div class="card">
+
+<p>
+Stewart, J. (2018).
+<i>Cálculo de una variable</i>.
+Cengage Learning.
+</p>
+
+<br>
+
+<p>
+Larson, R. (2019).
+<i>Cálculo</i>.
+McGraw-Hill Education.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+Proyecto Profesional de Integrales ©️ 2026
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
